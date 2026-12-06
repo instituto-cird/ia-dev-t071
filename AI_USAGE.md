@@ -33,17 +33,35 @@ Fuente: Feng, K. J. K., McDonald, D. W. y Zhang, A. X. (2025). *Levels of Autono
 
 | Campo | Detalle |
 |---|---|
-| Fecha | 2026-11-05 |
-| Herramienta | Visual Studio Code |
-| Nivel de autonomía | ninguno |
-| Para qué se usó | No se usó |
-| Qué hizo la IA |Nada|
-| Qué hubo que corregir o rehacer | nada |
+| Fecha | 2026-11-13 |
+| Herramienta | Claude Code (en Visual Studio Code) |
+| Nivel de autonomía | 1 operador |
+| Para qué se usó | Diagnosticar errores |
+| Qué hizo la IA | Sugirió a pedido cómo diagnosticar errores |
+| Qué hubo que corregir o rehacer | Nada |
 | Cómo se verificó | CI |
-| Qué decisión fue propia | Todo el trabajo fue propio |
-| Commit o PR | |
+| Qué decisión fue propia | Revisé las sugerencias y decidí qué cambios aplicar |
+| Commit o PR | #1 |
 
 <!-- Copiar el bloque de la entrada para cada nueva (001, 002…) -->
+
+### Entrada 002 · M2 · Criterios de reembolso parcial
+
+**Mi hipótesis antes de pedir:** 
+
+Creo que, si pido "agregar reembolsos parciales" sin más, el agente estaría rellenando lo que falta con supuestos propios o inventando valores no indicados, a fin de obtener un resultado más preciso, tendría que brindar un mejor contexto.
+
+| Campo | Detalle |
+|---|---|
+| Fecha | 2026-12-02 |
+| Herramienta | Claude |
+| Nivel de autonomía | 2 (colaborador) |
+| Para qué se usó | Redactar los criterios de reembolso parcial (EARS, escenarios, métrica, guardrail y preguntas abiertas)| 
+| Qué hizo la IA | Me guió en los requisitos EARS y propuso escenarios, métrica, guardrail y preguntas abiertas|
+| Qué hubo que corregir o rehacer | La métrica contaba rechazos y no reembolsos pagados en exceso. Unifiqué el verbo en los escenarios |
+| Cómo se verificó | Revisión manual de los montos de cada escenario contra los requisitos |
+| Qué decisión fue propia | Usar pago no procesado como estado que impide el reembolso |
+| Commit o PR | Rama m2/criterios-reembolso |
 
 ---
 
