@@ -57,11 +57,18 @@ Creo que, si pido "agregar reembolsos parciales" sin más, el agente estaría re
 | Herramienta | Claude |
 | Nivel de autonomía | 2 (colaborador) |
 | Para qué se usó | Redactar los criterios de reembolso parcial (EARS, escenarios, métrica, guardrail y preguntas abiertas)| 
-| Qué hizo la IA | Me guió en los requisitos EARS y propuso escenarios, métrica, guardrail y preguntas abiertas|
+| Qué hizo la IA | Me guió en los requisitos EARS y propuso escenarios, métrica, guardrail y preguntas abiertas. Propuso la segunda prueba (`test_aprueba_reembolso_dentro_del_saldo`, incluido el campo `monto_devuelto`) |
 | Qué hubo que corregir o rehacer | La métrica contaba rechazos y no reembolsos pagados en exceso. Unifiqué el verbo en los escenarios |
 | Cómo se verificó | Revisión manual de los montos de cada escenario contra los requisitos |
-| Qué decisión fue propia | Usar pago no procesado como estado que impide el reembolso |
+| Qué decisión fue propia | Usar pago no procesado como estado que impide el reembolso; incluir los reembolsos en curso en el saldo; verificar primero el estado y después el saldo; código PAYMENT_NOT_PROCESSED; guardrail sobre pagos |
 | Commit o PR | Rama m2/criterios-reembolso |
+
+**Pez de colores:** chat nuevo de Claude (herramienta), solo con `criterios_reembolso.md` adjunto.
+
+- Qué entendió distinto: supuso que el pago no procesado se verifica antes que el saldo (la spec no fijaba el orden) y dedujo la fórmula del saldo reembolsable a partir de los escenarios. Además señaló huecos: sin código ni escenario para pago no procesado, sin caso límite (monto igual al saldo), montos cero o negativos y pedidos simultáneos.
+- Cantidad de diferencias: 2 de interpretación y 4 huecos.
+- Qué cambié en la spec: definí el saldo reembolsable incluyendo los reembolsos en curso, fijé el orden de verificación (estado antes que saldo), agregué el código PAYMENT_NOT_PROCESSED, agregué el escenario 3 (monto igual al saldo) y las preguntas 4 (monto cero o negativo) y 5 (liberación del saldo reservado si un reembolso en curso falla).
+- Autoría: Claude propuso la segunda prueba. Claude insertó la plantilla con huecos y propuso la redacción de las definiciones, del escenario 3 y de las preguntas 4 y 5; las decisiones fueron mías. Claude también aplicó estas correcciones en AI_USAGE.md con mi autorización.
 
 ---
 
